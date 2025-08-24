@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neko – Pet-sitting Paris</title>
+  <meta name="description" content="Garde d'animaux à Paris et Île-de-France. Hébergement, visites, promenades. Réservation simple en ligne." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+
+  <!-- Ton CSS externe -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav" aria-label="Navigation principale">
+      <a class="brand" href="#top" aria-label="Aller à l'accueil">
+        <span class="logo" aria-hidden="true">🐾</span>
+        <span>Neko</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-grid">
+          <div>
+            <span class="tag">Paris & Île-de-France</span>
+            <h1 class="heading-xl">La garde d'animaux en toute confiance, à<em> Paris</em></h1>
+            <p class="sub">Des prix qui ronronnent, une réservation rapide, des pet-sitters passionnés. Hébergement, visites et Housesitting par des pet-sitters vérifiés.</p>
+            <div class="cta">
+              <a href="#contact" class="btn">Réservez vos dates →</a>
+              <a href="#tarifs" class="btn ghost" aria-label="Voir les tarifs">Voir les tarifs</a>
+            </div>
+          </div>
+          <div class="product-card card shadow-md">
+            <img src="https://i.ibb.co/v4mHsKj9/Capture-d-cran-2025-08-17-141331.png" alt="Illustration Neko" class="illus">
+            <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px">
+              <div>
+                <strong>Disponibilités</strong>
+                <div class="tag" style="margin-top:6px">Semaine & week-end</div>
+              </div>
+              <a href="#explore" class="btn secondary">Voir sur la carte</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLORE -->
+    <section id="explore">
+      <div class="container">
+        <h2 class="section-title">Explorez les Sitters à Paris</h2>
+        <p class="section-sub">Trouvez des sitters disponibles pour vos dates et besoins.</p>
+
+        <div class="explore-wrap">
+          <!-- Filtres -->
+          <form id="filters" class="filters" onsubmit="return false">
+            <div class="field" style="grid-column:span 4">
+              <label for="dateStart">Période (dates)</label>
+              <div class="dates-inline">
+                <input type="date" id="dateStart" />
+                <input type="date" id="dateEnd" />
+              </div>
+            </div>
+            <div class="field" style="grid-column:span 3;min-width:200px">
+              <label for="animal">Type d'animal</label>
+              <select id="animal">
+                <option value="">Tous</option>
+                <option value="Chats">Chat</option>
+                <option value="Chiens">Chien</option>
+                <option value="Autre">Autre</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column:span 3">
+              <label for="service">Type de garde</label>
+              <select id="service">
+                <option value="">Tous</option>
+                <option value="Hébergement">Chez le pet-sitter</option>
+                <option value="Visites">Visites</option>
+                <option value="Promenades">Promenade</option>
+                <option value="Housesitting">Housesitting</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column:span 2">
+              <label for="need">Besoin spécifique</label>
+              <select id="need">
+                <option value="">Aucun</option>
+                <option value="Chiot/Chaton">Chiot/Chaton</option>
+                <option value="Animal sénior">Animal sénior</option>
+                <option value="Médication">Médication</option>
+                <option value="Comportement sensible">Comportement sensible</option>
+                <option value="Habitué enfants">Habitué enfants</option>
+                <option value="Habitué autres animaux">Habitué autres animaux</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column:span 12;justify-self:end">
+              <label>&nbsp;</label>
+              <button id="btnReset" class="btn secondary" type="button">Réinitialiser</button>
+            </div>
+          </form>
+
+          <div class="result-count"><span id="resultCount"></span></div>
+
+          <div class="explore-grid">
+            <div id="explore-map" style="height:440px;border-radius:12px"></div>
+            <aside class="explore-profile card shadow-sm" id="exploreProfile">
+              <div class="profile-empty" id="profileEmpty">📍 Cliquez sur un sitter sur la carte pour voir son profil</div>
+              <div class="profile-card" id="profileCard">
+                <div class="pc-head">
+                  <div class="pc-avatar" id="pcAvatar"><img id="pcAvatarImg" src="" alt="avatar" style="display:none"/></div>
+                  <div>
+                    <h4 id="pcName" style="margin:0 0 4px">Nom</h4>
+                    <small id="pcLoc" style="color:#6b7280">Ville</small>
+                  </div>
+                </div>
+                <p id="pcDesc" class="pc-desc"></p>
+                <div class="pc-tags" id="pcTags"></div>
+                <a id="pcMail" class="btn" style="width:100%;justify-content:center;margin-top:8px" href="#">Contacter →</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TARIFS -->
+    <section class="pricing" id="tarifs">
+      <div class="container">
+        <h2 class="section-title">Tarifs clairs, au choix</h2>
+        <p class="section-sub">Des prix simples selon le type de garde.</p>
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <h3 class="pricing-title">Garde chez le pet-sitter</h3>
+            <div class="pricing-price">13€ <span>/ jour</span></div>
+            <p class="pricing-desc">Votre animal passe la journée et la nuit chez le sitter.</p>
+          </article>
+          <article class="pricing-card">
+            <h3 class="pricing-title">Visites à domicile</h3>
+            <div class="pricing-price">15€ <span>/ visite</span></div>
+            <p class="pricing-desc">Pause dans la journée : nourriture, jeux, soins.</p>
+          </article>
+          <article class="pricing-card">
+            <h3 class="pricing-title">Housesitting</h3>
+            <div class="pricing-price">25€ <span>/ jour</span></div>
+            <p class="pricing-desc">Le sitter loge chez vous et s'occupe de votre animal.</p>
+          </article>
+        </div>
+        <div style="display:flex;justify-content:center;margin-top:24px">
+          <a href="#contact" class="btn">Réservez vos dates →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section class="testimonials" id="temoignages">
+      <div class="container">
+        <h2 class="section-title">Ce que disent nos clients</h2>
+        <p class="section-sub">Découvrez les expériences des propriétaires qui nous ont fait confiance.</p>
+        <div class="testi-grid">
+          <div class="testi-card">
+            <div class="testi-head">
+              <div class="testi-avatar">A</div>
+              <div><strong>Anaïs, Paris 11</strong><br/><span class="stars" aria-label="5 étoiles">★ ★ ★ ★ ★</span></div>
+            </div>
+            <p>Première garde pour notre chat Nori. Profil trouvé en 24h, nouvelles quotidiennes et photos — parfait.</p>
+          </div>
+          <div class="testi-card">
+            <div class="testi-head">
+              <div class="testi-avatar">M</div>
+              <div><strong>Marc, Boulogne</strong><br/><span class="stars" aria-label="5 étoiles">★ ★ ★ ★ ★</span></div>
+            </div>
+            <p>Promenades pour Oslo (chien énergique). Benoît a géré nickel, planning flexible, tarif clair.</p>
+          </div>
+          <div class="testi-card">
+            <div class="testi-head">
+              <div class="testi-avatar">L</div>
+              <div><strong>Léa, Montmartre</strong><br/><span class="stars" aria-label="5 étoiles">★ ★ ★ ★ ★</span></div>
+            </div>
+            <p>Claire a fait du housesitting pendant un week-end. Appartement impeccable et chien serein au retour.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-lead">
+            <h2 class="section-title">On vous trouve le pet-sitter idéal</h2>
+            <p class="section-sub">Notre liste de pet-sitters s’agrandit. Pour le moment, nous cherchons nous-mêmes la bonne personne selon vos critères.</p>
+            <div class="badges">
+              <span class="badge">⚡ Réponse &lt; 24h</span>
+              <span class="badge">✅ Profils vérifiés</span>
+              <span class="badge">💌 Devis gratuit</span>
+            </div>
+            <ul class="contact-bullets">
+              <li>Réponse sous 24h ouvrées</li>
+              <li>Profils vérifiés et adaptés à votre animal</li>
+              <li>Sans engagement, devis gratuit</li>
+            </ul>
+          </div>
+
+          <form id="contactForm" class="contact-card" novalidate>
+            <div class="row-2">
+              <div class="field-floating">
+                <input id="cName" name="name" type="text" placeholder=" " required>
+                <label for="cName">Nom</label>
+              </div>
+              <div class="field-floating">
+                <input id="cEmail" name="email" type="email" placeholder=" " required>
+                <label for="cEmail">Email</label>
+              </div>
+            </div>
+            <div class="row-2" style="margin-top:12px">
+              <div class="field-floating">
+                <input id="cCity" name="city" type="text" placeholder=" ">
+                <label for="cCity">Ville / Arrondissement</label>
+              </div>
+              <div class="field-floating">
+                <input id="cPhone" name="phone" type="tel" placeholder=" ">
+                <label for="cPhone">Téléphone (optionnel)</label>
+              </div>
+            </div>
+            <div class="row-2" style="margin-top:12px">
+              <div class="field-floating">
+                <select id="cAnimal" name="animal" required>
+                  <option value="" selected disabled hidden></option>
+                  <option>Chat</option><option>Chien</option><option>Autre</option>
+                </select>
+                <label for="cAnimal">Animal</label>
+              </div>
+              <div class="field-floating">
+                <select id="cService" name="service">
+                  <option value="" selected hidden></option>
+                  <option>Chez le pet-sitter</option>
+                  <option>Visites</option>
+                  <option>Promenade</option>
+                  <option>Housesitting</option>
+                </select>
+                <label for="cService">Type de garde</label>
+              </div>
+            </div>
+            <div class="row-2" style="margin-top:12px">
+              <div class="field-floating">
+                <input id="cDateStart" name="from" type="date" required>
+                <label for="cDateStart">Début</label>
+              </div>
+              <div class="field-floating">
+                <input id="cDateEnd" name="to" type="date" required>
+                <label for="cDateEnd">Fin</label>
+              </div>
+            </div>
+            <div class="row-2" style="margin-top:12px">
+              <div class="field-floating">
+                <select id="cNeed" name="need">
+                  <option value="" selected hidden></option>
+                  <option>Chiot/Chaton</option>
+                  <option>Animal sénior</option>
+                  <option>Médication</option>
+                  <option>Comportement sensible</option>
+                  <option>Habitué enfants</option>
+                  <option>Habitué autres animaux</option>
+                </select>
+                <label for="cNeed">Besoin spécifique</label>
+              </div>
+              <div></div>
+            </div>
+            <div style="margin-top:12px" class="field-floating">
+              <textarea id="cMsg" name="message" placeholder=" "></textarea>
+              <label for="cMsg">Message (habitudes, contraintes…)</label>
+            </div>
+            <p class="contact-note">En envoyant ce formulaire, vous acceptez d’être recontacté·e par email.</p>
+            <div class="contact-actions">
+              <button class="btn" type="submit">Envoyer la demande →</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div class="container">
+        <h2 class="section-title">Questions Fréquemment Posées</h2>
+        <p class="section-sub">Trouvez des réponses à vos interrogations.</p>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-btn" type="button">
+              <span class="faq-q">Comment sont sélectionnés les pet sitters&nbsp;?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+            <div class="faq-a">Vérification d’identité, échange vidéo si nécessaire, expérience validée, et avis clients suivis. Ceux qui ne répondent pas à nos standards sont retirés.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" type="button">
+              <span class="faq-q">Mon animal est-il assuré pendant la garde&nbsp;?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+            <div class="faq-a">Certaines prestations incluent une couverture responsabilité civile. Nous vous indiquons clairement ce qui est inclus selon le service et proposons des options complémentaires.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" type="button">
+              <span class="faq-q">Que se passe-t-il en cas d’urgence&nbsp;?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+            <div class="faq-a">Nous suivons votre protocole (vétérinaire, personne de confiance) et vous tenons informé·e en temps réel.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" type="button">
+              <span class="faq-q">Comment puis-je payer pour une réservation&nbsp;?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+            <div class="faq-a">Paiement sécurisé en ligne (CB) une fois le sitter confirmé. Facture disponible dans votre email de confirmation.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-title">À propos</div>
+        <p>NEKO connecte des propriétaires à des pet-sitters passionnés. Sécurité, transparence et amour des animaux.</p>
+      </div>
+      <div>
+        <div class="footer-title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="#top">Accueil</a></li>
+          <li><a href="#explore">Explore</a></li>
+          <li><a href="#tarifs">Tarifs</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="mailto:contact@neko.com">contact@neko.com</a></li>
+          <li><a href="tel:+33123456789">+33 1 23 45 67 89</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Suivez-nous</div>
+        <div class="social">
+          <a href="#" aria-label="Facebook"><svg width="16" height="16" fill="currentColor"><path d="M9 6h2V4H9c-1.1 0-2 .9-2 2v2H5v2h2v6h2v-6h2l1-2H9V6z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" fill="currentColor"><circle cx="8" cy="8" r="3"/><path d="M12 1H4C2.3 1 1 2.3 1 4v8c0 1.7 1.3 3 3 3h8c1.7 0 3-1.3 3-3V4c0-1.7-1.3-3-3-3zM8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 Neko. Tous droits réservés.</div>
+  </footer>
+
+  <!-- Leaflet JS + init carte -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var map = L.map('explore-map').setView([48.8566, 2.3522], 12);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(map);
+      L.marker([48.8566, 2.3522]).addTo(map)
+        .bindPopup('<strong>Pet-sitter à Paris</strong><br/>Disponible dès demain')
+        .openPopup();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+/* ======================
+   PALETTE / VARIABLES
+   ====================== */
+:root{
+  --bg:#faf7f9;        /* fond général */
+  --accent:#b89b9d;    /* boutons / tags / marqueurs */
+  --footer:#002b43;    /* footer bleu-gris foncé */
+
+  /* dérivés */
+  --accent-2:#FAFAFA;          /* très clair pour hover/focus */
+  --ring:rgba(184,155,157,.25);/* halo focus */
+  --heading:#002b43;           /* titres */
+  --ink:#002b43;               /* texte */
+  --muted:#6a7382;             /* texte secondaire */
+  --stroke:#e6eef8;            /* bordures (bleuté léger) */
+  --card:#ffffff;
+  --radius:22px;
+  --container:1120px;
+
+  --shadow-sm:0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 6px 16px -10px rgba(0,0,0,.15);
+  --shadow-lg:0 18px 40px -18px rgba(0,0,0,.22);
+
+  --step--1:.88rem; --step-0:1rem; --step-1:1.25rem; --step-2:1.5rem;
+  --step-3:1.875rem; --step-4:2.25rem; --step-5:3rem; --step-6:3.75rem;
+
+  /* variables calendrier (utilise la palette) */
+  --cal-bg: var(--card);
+  --cal-stroke: var(--stroke);
+  --cal-ink: var(--ink);
+  --cal-muted: var(--muted);
+  --cal-accent: var(--accent);
+  --cal-accent-soft: var(--accent-2);
+  --cal-ring: var(--ring);
+}
+
+/* ======================
+   BASE
+   ====================== */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{max-width:var(--container);margin-inline:auto;padding:0 24px}
+
+/* ======================
+   BOUTONS / TAGS
+   ====================== */
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:12px 18px;border-radius:999px;border:1.6px solid var(--accent);font-weight:700;background:var(--accent);color:#fff;box-shadow:0 8px 18px -10px var(--ring);transition:transform .2s ease, filter .2s ease}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn.secondary{background:var(--accent-2);border-color:var(--accent);color:var(--accent)}
+.btn.ghost{background:transparent;border-color:var(--accent);color:var(--accent)}
+.btn.link{background:transparent;border:0;color:var(--accent);padding:0}
+:where(button,.btn,input,select,textarea):focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+
+.tag{display:inline-block;padding:6px 12px;border:1px solid var(--stroke);border-radius:999px;font-size:.8rem;color:var(--ink);background:#fff}
+
+/* ======================
+   HEADER
+   ====================== */
+header{position:sticky;top:0;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--stroke);z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:900;color:var(--heading)}
+.brand .logo{width:36px;height:36px;border:2px solid var(--heading);border-radius:12px;display:grid;place-items:center}
+
+/* ======================
+   HERO
+   ====================== */
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:-20%;right:-20%;top:48%;height:68vw;max-height:700px;background:linear-gradient(180deg,var(--bg),#fff);border-top-left-radius:50% 60%;border-top-right-radius:50% 60%;z-index:-1}
+.hero-inner{padding:104px 0 88px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr;gap:28px}}
+.heading-xl{font-family:"Playfair Display",serif;font-weight:700;letter-spacing:-.01em;line-height:1.05;font-size:clamp(42px,7vw,70px);margin:8px 0 16px;color:var(--heading)}
+.sub{color:var(--muted);font-size:clamp(16px,2.2vw,20px);max-width:56ch}
+.cta{margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.product-card{background:rgba(255,255,255,.7);backdrop-filter: blur(4px);border:1px solid var(--stroke);border-radius:26px;padding:28px;box-shadow:0 10px 30px -12px var(--ring)}
+.illus{border-radius:20px;overflow:hidden}
+
+/* ======================
+   SECTIONS
+   ====================== */
+section{padding:88px 0}
+.section-title{font-family:"Playfair Display",serif;font-size:clamp(28px,3.2vw,40px);margin:0 0 12px;text-align:center;color:var(--heading)}
+.section-sub{color:var(--muted);max-width:60ch;margin:0 auto 32px;text-align:center}
+
+/* ======================
+   EXPLORE (CARTE + PROFIL)
+   ====================== */
+.explore-wrap{background:rgba(255,255,255,.75);backdrop-filter: blur(6px);border:1px solid var(--stroke);border-radius:var(--radius);padding:22px;box-shadow:0 8px 24px -12px var(--ring)}
+.explore-grid{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+#explore-map{width:100%;height:440px;border-radius:16px;border:1px solid var(--stroke)}
+@media (max-width:980px){.explore-grid{grid-template-columns:1fr}#explore-map{height:320px}}
+.result-count{text-align:right;color:#6b7280;font-size:.9rem;margin:-4px 6px 8px}
+
+.explore-profile{border:1px solid var(--stroke);border-radius:16px;padding:16px;min-height:400px;background:#fff}
+.profile-empty{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);text-align:center}
+.profile-card{display:none}
+.profile-card.active{display:block}
+.pc-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.pc-avatar{width:46px;height:46px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:900}
+.pc-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.pc-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pc-tags .tag{border-color:var(--accent);background:var(--accent-2);color:#5b3e43}
+
+/* ======================
+   FILTRES
+   ====================== */
+.filters{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:end;margin:16px 0 12px}
+.filters .field{display:flex;flex-direction:column;gap:6px}
+.filters label{font-size:12px;color:#374151}
+.filters select, .filters input[type="date"]{padding:12px 14px;border:1px solid var(--stroke);border-radius:12px;font:inherit;background:#fff;min-height:44px}
+.dates-inline{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ======================
+   PRICING
+   ====================== */
+.pricing{background:#fff;border-top:1px solid var(--stroke)}
+.pricing-grid{display:flex;gap:24px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+.pricing-card{flex:1 1 280px;background:#fff;border:1px solid var(--stroke);border-radius:18px;padding:24px;text-align:center;box-shadow:0 6px 16px -10px var(--ring)}
+.pricing-title{font-weight:800;margin:0 0 6px}
+.pricing-price{font-size:28px;font-weight:900;margin:6px 0;color:var(--heading)}
+.pricing-price span{font-size:15px;color:var(--muted);font-weight:600;margin-left:4px}
+.pricing-desc{color:var(--muted);margin:6px 0 12px;font-size:15px;line-height:1.4}
+
+/* ======================
+   TESTIMONIALS
+   ====================== */
+.testimonials{background:linear-gradient(180deg,var(--bg),#fff)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:980px){.testi-grid{grid-template-columns:1fr}}
+.testi-card{background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm)}
+.testi-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.testi-avatar{width:44px;height:44px;border-radius:999px;overflow:hidden;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:800}
+.stars{display:inline-flex;gap:2px;color:#F59E0B}
+
+/* ======================
+   CONTACT (labels flottants)
+   ====================== */
+.contact{background:#fff}
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+@media (max-width:980px){.contact-grid{grid-template-columns:1fr}}
+.contact-lead .badges{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px}
+.contact-lead .badges .badge{background:var(--accent-2);border:1px solid var(--accent);color:#5b3e43;border-radius:999px;padding:6px 10px;font-size:.85rem}
+
+.contact-card{background:#fff;border:1px solid var(--stroke);border-radius:var(--radius);padding:22px;box-shadow:0 8px 24px -12px var(--ring)}
+.contact-card .row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.contact-card .row-2{grid-template-columns:1fr}}
+.field-floating{position:relative}
+.field-floating input,.field-floating select,.field-floating textarea{width:100%;padding:16px 14px 14px;border:1px solid var(--stroke);border-radius:14px;background:#fff;font:inherit;transition:border-color .15s, box-shadow .15s}
+.field-floating textarea{min-height:120px;resize:vertical}
+.field-floating label{position:absolute;left:12px;top:12px;padding:0 6px;background:#fff;color:#6b7280;font-size:.88rem;border-radius:6px;transform-origin:left top;transition:transform .15s, color .15s, top .15s}
+.field-floating input:focus,.field-floating select:focus,.field-floating textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--ring)}
+.field-floating input:not(:placeholder-shown)+label,
+.field-floating textarea:not(:placeholder-shown)+label,
+.field-floating.filled label,
+.field-floating:focus-within label{top:-8px;transform:scale(.82);color:var(--heading)}
+.contact-note{color:#6b7280;margin-top:6px}
+.contact-actions{display:flex;justify-content:flex-end;margin-top:14px}
+.contact-actions .btn{padding:12px 18px}
+
+/* ======================
+   FAQ
+   ====================== */
+.faq-list{max-width:900px;margin:0 auto;border-top:1px solid var(--stroke)}
+.faq-item{border-bottom:1px solid var(--stroke)}
+.faq-btn{width:100%;text-align:left;background:none;border:0;padding:16px 0;font:inherit;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.faq-q{font-weight:600}
+.faq-icon{width:24px;height:24px;display:grid;place-items:center;transition:transform .2s ease}
+.faq-item.open .faq-icon{transform:rotate(180deg)}
+.faq-a{display:none;color:var(--muted);padding:0 0 16px}
+.faq-item.open .faq-a{display:block}
+
+/* ======================
+   FOOTER
+   ====================== */
+.site-footer{background:var(--footer);color:#E8ECF9;border-top:none;box-shadow:0 -1px 0 rgba(255,255,255,.06) inset}
+.site-footer a{color:#E8ECF9;opacity:.9}
+.site-footer a:hover{opacity:1}
+.site-footer .container{padding-top:48px;padding-bottom:24px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px}
+.footer-title{font-weight:700;margin-bottom:10px;color:#FAFAFA}
+.footer-links{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.18);margin-top:24px;padding-top:18px;text-align:center;color:#C9D1F0}
+.social{display:flex;gap:12px}
+.social a{display:inline-flex;width:36px;height:36px;border:1px solid rgba(255,255,255,.18);border-radius:999px;align-items:center;justify-content:center}
+@media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+
+/* ======================
+   UTILITAIRES
+   ====================== */
+.card{background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:16px}
+
+/* ======================
+   LEAFLET MARKER (DivIcon + emoji)
+   ====================== */
+.neko-pin{background:transparent;border:0}
+.neko-pin .bubble{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--accent);color:#fff;display:grid;place-items:center;
+  box-shadow:0 8px 14px rgba(0,0,0,.2);
+  transform:translateY(-4px);
+  font-size:16px;
+  line-height:1;
+}
+
+/* ======================
+   CALENDRIER — VERSION PRO
+   ====================== */
+.calendar{
+  background: var(--cal-bg);
+  border: 1px solid var(--cal-stroke);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  padding: 14px;
+}
+.calendar__header{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin-bottom:10px;
+}
+.calendar__title{
+  font-weight:700;color:var(--heading);
+  letter-spacing:.2px;
+}
+.calendar__nav{display:flex;gap:8px}
+.calendar__btn{
+  appearance:none;border:1px solid var(--cal-stroke);background:#fff;
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  cursor:pointer;font-size:14px;color:var(--cal-ink);
+  transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+.calendar__btn:hover{background:var(--cal-accent-soft)}
+.calendar__btn:focus-visible{outline:none;box-shadow:0 0 0 4px var(--cal-ring)}
+.calendar__grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.calendar__dayname{
+  font-size:12px;color:var(--cal-muted);text-align:center;
+  padding:6px 0;
+}
+.calendar__cell{
+  aspect-ratio:1/1;
+  display:grid;place-items:center;
+  background:#fff;border:1px solid var(--cal-stroke);
+  border-radius:10px;font-size:13px;font-weight:600;color:var(--cal-ink);
+  user-select:none;
+}
+.calendar__cell--blank{background:transparent;border-color:transparent}
+.calendar__cell--muted{color:var(--cal-muted)}
+.calendar__cell--disabled{opacity:.45;background:#fafafa}
+.calendar__cell--available{
+  background:#f6f9f7;border-color:#d6eadb;color:#14532d;
+}
+.calendar__cell--today{
+  border-color:var(--cal-accent);
+  box-shadow:0 0 0 2px var(--cal-accent-soft) inset;
+}
+.calendar__cell--selected{
+  background:var(--cal-accent-soft);border-color:var(--cal-accent);color:#5b3e43;
+}
+.calendar__cell--inrange{
+  /* fallback simple si color-mix non supporté */
+  background:#f1ecee;
+  border-color:var(--cal-accent);
+}
+.calendar__cell:is(:hover,:focus-visible){
+  outline:none;box-shadow:0 0 0 3px var(--cal-ring);
+}
+.legend{
+  display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;
+  font-size:12px;color:var(--cal-muted)
+}
+.legend__item{display:inline-flex;align-items:center;gap:8px}
+.legend__dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--cal-stroke)}
+.legend__dot--available{background:#d6eadb}
+.legend__dot--unavailable{background:#e9eef5}
+
+/* Variante compacte */
+.calendar--mini{padding:10px;border-radius:12px}
+.calendar--mini .calendar__cell{border-radius:8px;font-size:12px}
+@media (max-width:560px){
+  .calendar{padding:12px;border-radius:14px}
+  .calendar__grid{gap:5px}
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Paiement – Neko</title>
+  <meta name="description" content="Paiement sécurisé par carte via Stripe – Neko Pet-sitting."/>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://js.stripe.com/v3"></script>
+  <style>
+    .pay-wrap{max-width:720px;margin:48px auto;padding:24px}
+    .pay-card{padding:24px;border:1px solid var(--stroke);border-radius:18px;background:#fff;box-shadow:var(--shadow-sm)}
+    .pay-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .pay-amount{font-size:24px;font-weight:900;color:var(--heading)}
+    .pay-desc{color:var(--muted);margin:6px 0 16px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav" aria-label="Navigation principale">
+      <a class="brand" href="index.html" aria-label="Retour à l'accueil">
+        <span class="logo" aria-hidden="true">🐾</span>
+        <span>Neko</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container pay-wrap">
+    <h1 class="section-title" style="text-align:left">Paiement sécurisé</h1>
+    <p class="section-sub" style="text-align:left">Régler l’acompte pour confirmer votre réservation.</p>
+
+    <div class="pay-card" role="region" aria-label="Bloc de paiement">
+      <div class="pay-head">
+        <div>
+          <strong>Acompte de réservation</strong>
+          <div class="pay-desc">Pet-sitting (dates à confirmer par email)</div>
+        </div>
+        <div class="pay-amount">30,00 €</div>
+      </div>
+
+      <button id="checkoutBtn" class="btn" style="width:100%;justify-content:center;margin-top:8px;min-height:48px">
+        Payer 30,00 € →
+      </button>
+      <p class="contact-note" aria-live="polite" id="payNote" style="margin-top:10px">
+        Mode test activé. Utilisez la carte 4242 4242 4242 4242.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">© 2025 Neko. Paiement sécurisé par Stripe.</div>
+  </footer>
+
+  <script>
+    (async function(){
+      const btn = document.getElementById('checkoutBtn');
+      const note = document.getElementById('payNote');
+
+      try {
+        // ✅ 1) Récupère la clé publique depuis la Function Netlify
+        const cfgRes = await fetch('/.netlify/functions/config');
+        if (!cfgRes.ok) throw new Error('Impossible de charger la configuration Stripe');
+        const cfg = await cfgRes.json();
+        if (!cfg.publishableKey) throw new Error('Clé publique manquante (STRIPE_PUBLISHABLE_KEY)');
+
+        const stripe = Stripe(cfg.publishableKey);
+
+        // ✅ 2) Crée une session Checkout via la Function Netlify puis redirige
+        btn.addEventListener('click', async () => {
+          btn.disabled = true; btn.textContent = 'Redirection en cours…';
+          try {
+            const res = await fetch('/.netlify/functions/create-checkout-session', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({}) // tu peux envoyer {amount_cents, product_name, ...}
+            });
+            const data = await res.json();
+            if (!res.ok || !data.id) throw new Error(data?.error || 'Création de session impossible');
+
+            const { error } = await stripe.redirectToCheckout({ sessionId: data.id });
+            if (error) throw error;
+          } catch (e) {
+            note.textContent = 'Erreur: ' + e.message;
+            btn.disabled = false; btn.textContent = 'Payer 30,00 € →';
+          }
+        });
+      } catch (e) {
+        note.textContent = 'Erreur de configuration: ' + e.message;
+        btn.disabled = true;
+      }
+    })();
+  </script>
+</body>
+</html>
